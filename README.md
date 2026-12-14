@@ -137,6 +137,7 @@ problems, they are listed in the component and `onInvalid` is called instead of
 | `maxRows`           | `number`                               | —        | Maximum number of data rows, checked after parsing. |
 | `validateRows`      | `RowValidator`                         | —        | Checks the mapped rows; blocks `onMapped` when it returns anything. |
 | `maxIssuesShown`    | `number`                               | `50`     | How many problems to list at once. |
+| `accept`            | `string`                               | `'.csv,.xls,.xlsx'` | File types the file picker offers. |
 | `encoding`          | `string`                               | —        | `TextDecoder` label (e.g. `'shift-jis'`) forcing the encoding of CSV/text files. Ignored for `.xlsx` and `.xls`. |
 | `className`         | `string`                               | —        | Extra class names for the root element. |
 

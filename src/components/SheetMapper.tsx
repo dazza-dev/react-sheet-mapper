@@ -67,6 +67,8 @@ export interface SheetMapperProps {
     validateRows?: RowValidator;
     /** How many problems to list at once. Default 50. */
     maxIssuesShown?: number;
+    /** File types the file picker offers. Default `.csv,.xls,.xlsx`. */
+    accept?: string;
     /** Extra class names for the root element. */
     className?: string;
 
@@ -95,6 +97,7 @@ export function SheetMapper(props: SheetMapperProps) {
         messages,
         icons,
         maxIssuesShown = 50,
+        accept = '.csv,.xls,.xlsx',
         className,
         renderDropzone,
         renderError,
@@ -243,7 +246,7 @@ export function SheetMapper(props: SheetMapperProps) {
                 <SheetDropzone
                     file={file}
                     messages={msgs}
-                    accept=".csv,.xls,.xlsx"
+                    accept={accept}
                     icons={resolvedIcons}
                     onFileSelected={onFileSelected}
                     onReset={reset}
