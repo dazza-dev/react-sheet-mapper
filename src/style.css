@@ -1,0 +1,401 @@
+/* Design tokens, set on the component root. Override them on .rsm or any ancestor. */
+.rsm {
+    --rsm-primary: #2563eb;
+    --rsm-primary-hover: #1d4ed8;
+    --rsm-success-color: #15803d;
+    --rsm-warning-color: #b45309;
+    --rsm-danger-color: #dc2626;
+    --rsm-text-color: #111827;
+    --rsm-muted-color: #6b7280;
+    --rsm-border-color: #e5e7eb;
+    --rsm-card-bg: #fff;
+    --rsm-dropzone-bg: #f9fafb;
+    --rsm-dropzone-hover-bg: #eff6ff;
+    --rsm-input-bg: #fff;
+    --rsm-link-color: #2563eb;
+    --rsm-radius: 8px;
+    --rsm-radius-sm: 4px;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-family: inherit;
+}
+
+/* ─── Shared buttons ─────────────────────────────────────────────────────── */
+
+.rsm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: var(--rsm-radius);
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.rsm-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.rsm-btn--primary {
+    background: var(--rsm-primary);
+    color: #fff;
+}
+
+.rsm-btn--primary:not(:disabled):hover {
+    background: var(--rsm-primary-hover);
+}
+
+.rsm-btn--secondary {
+    background: var(--rsm-card-bg);
+    border-color: var(--rsm-border-color);
+    color: var(--rsm-text-color);
+}
+
+.rsm-btn--secondary:not(:disabled):hover {
+    background: var(--rsm-dropzone-bg);
+}
+
+.rsm-btn--ghost {
+    background: transparent;
+    color: var(--rsm-link-color);
+    font-size: 0.8125rem;
+    padding: 4px 8px;
+}
+
+.rsm-btn--ghost:hover {
+    text-decoration: underline;
+}
+
+.rsm-btn--lg {
+    padding: 10px 28px;
+    font-size: 1rem;
+}
+
+/* ─── Mapper layout ──────────────────────────────────────────────────────── */
+
+.rsm__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rsm__change-file {
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rsm__columns {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rsm-border-color) transparent;
+}
+
+.rsm__footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.rsm__loading {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+}
+
+.rsm__spinner {
+    color: var(--rsm-primary);
+    animation: rsm-spin 1s linear infinite;
+}
+
+@keyframes rsm-spin {
+    to { transform: rotate(360deg); }
+}
+
+.rsm__error-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: var(--rsm-radius);
+    font-size: 0.875rem;
+    color: #991b1b;
+    position: relative;
+}
+
+.rsm__error-list {
+    margin: 4px 0 0;
+    padding-left: 16px;
+}
+
+.rsm__error-dismiss {
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #991b1b;
+    font-size: 1rem;
+    flex-shrink: 0;
+    padding: 0 2px;
+}
+
+.rsm__parse-error {
+    margin-top: 16px;
+}
+
+/* ─── Row issues ─────────────────────────────────────────────────────────── */
+
+.rsm__issues-panel {
+    border: 1px solid var(--rsm-danger-color);
+    border-radius: var(--rsm-radius);
+    background: var(--rsm-card-bg);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rsm__issues-title {
+    color: var(--rsm-danger-color);
+    font-size: 0.9375rem;
+}
+
+.rsm__issues-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.rsm__issue {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    color: var(--rsm-text-color);
+}
+
+.rsm__issue-row {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--rsm-muted-color);
+}
+
+.rsm__issue-field {
+    flex-shrink: 0;
+    font-weight: 600;
+}
+
+.rsm__issues-more {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--rsm-muted-color);
+}
+
+/* ─── Dropzone ───────────────────────────────────────────────────────────── */
+
+/* Visually hidden, still focusable and in the accessibility tree. */
+.rsm-dropzone__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.rsm-dropzone__area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px 24px;
+    border: 2px dashed var(--rsm-border-color);
+    border-radius: var(--rsm-radius);
+    background: var(--rsm-dropzone-bg);
+    text-align: center;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+}
+
+.rsm-dropzone__area--over {
+    border-color: var(--rsm-primary);
+    background: var(--rsm-dropzone-hover-bg);
+}
+
+.rsm-dropzone__icon {
+    color: var(--rsm-muted-color);
+}
+
+.rsm-dropzone__icon--success {
+    color: var(--rsm-primary);
+}
+
+.rsm-dropzone__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--rsm-text-color);
+}
+
+.rsm-dropzone__subtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--rsm-muted-color);
+}
+
+.rsm-dropzone__filename {
+    margin: 0;
+    font-weight: 500;
+    color: var(--rsm-text-color);
+}
+
+/* ─── Column card ────────────────────────────────────────────────────────── */
+
+.rsm-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 220px;
+    max-width: 280px;
+    flex-shrink: 0;
+    border: 2px solid var(--rsm-border-color);
+    border-radius: var(--rsm-radius);
+    background: var(--rsm-card-bg);
+    padding: 16px;
+    gap: 12px;
+    transition: border-color 0.15s;
+}
+
+.rsm-card--assigned {
+    border-color: var(--rsm-success-color);
+}
+
+.rsm-card--ignored {
+    border-color: var(--rsm-warning-color);
+    opacity: 0.75;
+}
+
+.rsm-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 48px;
+}
+
+.rsm-card__status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.rsm-card__status--unassigned {
+    color: var(--rsm-danger-color);
+}
+
+.rsm-card__status--assigned {
+    color: var(--rsm-success-color);
+}
+
+.rsm-card__status--ignored {
+    color: var(--rsm-warning-color);
+}
+
+.rsm-card__status-icon {
+    flex-shrink: 0;
+}
+
+.rsm-card__change-link,
+.rsm-card__ignore-link {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    color: var(--rsm-link-color);
+    text-decoration: underline;
+    text-align: left;
+}
+
+.rsm-card__column-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rsm-text-color);
+    word-break: break-word;
+}
+
+.rsm-card__select-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rsm-card__select-label {
+    font-size: 0.8125rem;
+    color: var(--rsm-muted-color);
+}
+
+.rsm-card__select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--rsm-border-color);
+    border-radius: var(--rsm-radius-sm);
+    background: var(--rsm-input-bg);
+    font-size: 0.875rem;
+    color: var(--rsm-text-color);
+    cursor: pointer;
+}
+
+.rsm-card__preview {
+    flex: 1;
+    overflow: hidden;
+}
+
+.rsm-card__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rsm-card__cell {
+    padding: 6px 0;
+    font-size: 0.8125rem;
+    color: var(--rsm-text-color);
+    border-bottom: 1px solid var(--rsm-border-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+}
+
+.rsm-card__cell--empty {
+    color: var(--rsm-muted-color);
+}

@@ -1,0 +1,58 @@
+{
+  "name": "@dazzadev/react-sheet-mapper",
+  "version": "1.0.0",
+  "description": "React component for Excel and CSV imports: users match each column of their file to one of your fields",
+  "author": "Andres Daza (https://github.com/dazza-dev)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/react-sheet-mapper.cjs",
+  "module": "./dist/react-sheet-mapper.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/react-sheet-mapper.js",
+      "require": "./dist/react-sheet-mapper.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "xlsx": ">=0.18.0"
+  },
+  "keywords": [
+    "react",
+    "excel",
+    "csv",
+    "xlsx",
+    "import",
+    "column-mapper"
+  ],
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
