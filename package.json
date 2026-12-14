@@ -1,9 +1,17 @@
 {
   "name": "@dazzadev/react-sheet-mapper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "React component for Excel and CSV imports: users match each column of their file to one of your fields",
   "author": "Andres Daza (https://github.com/dazza-dev)",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dazza-dev/react-sheet-mapper.git"
+  },
+  "homepage": "https://github.com/dazza-dev/react-sheet-mapper#readme",
+  "bugs": {
+    "url": "https://github.com/dazza-dev/react-sheet-mapper/issues"
+  },
   "type": "module",
   "main": "./dist/react-sheet-mapper.cjs",
   "module": "./dist/react-sheet-mapper.js",
